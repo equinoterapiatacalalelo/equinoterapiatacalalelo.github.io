@@ -1,0 +1,7 @@
+{
+ "indexes": [],
+ "fieldOverrides": [
+  {"collectionGroup":"testimonialImagesPrivate","fieldPath":"*","indexes":[]},
+  {"collectionGroup":"testimonialImagesPublic","fieldPath":"*","indexes":[]}
+ ]
+}

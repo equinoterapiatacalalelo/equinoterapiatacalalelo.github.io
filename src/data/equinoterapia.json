@@ -1,0 +1,152 @@
+{
+  "principios": [
+    {
+      "id": "calor",
+      "titulo": "Calor corporal",
+      "texto": "Contacto y experiencia sensorial durante el acercamiento acompañado al caballo."
+    },
+    {
+      "id": "ritmo",
+      "titulo": "Impulsos rítmicos",
+      "texto": "Movimiento repetitivo durante la marcha, con ritmo y amplitud propios de cada equino."
+    },
+    {
+      "id": "espacio",
+      "titulo": "Movimiento tridimensional",
+      "texto": "Desplazamientos en diferentes planos durante el paso del caballo."
+    }
+  ],
+  "areas": [
+    {
+      "id": "motora",
+      "nombre": "Motora",
+      "icono": "activity",
+      "titulo": "Explorar el movimiento.",
+      "texto": "Actividades adaptadas pueden trabajar el equilibrio, la coordinación, el control postural y el alcance de objetos, de acuerdo con la evaluación individual.",
+      "habilidades": [
+        "Equilibrio",
+        "Coordinación",
+        "Control postural"
+      ],
+      "fotografia": "motora"
+    },
+    {
+      "id": "cognitiva",
+      "nombre": "Cognitiva",
+      "icono": "brain",
+      "titulo": "Atender, reconocer y elegir.",
+      "texto": "Las propuestas pueden incluir reconocer colores y objetos, seguir consignas sencillas y recordar pequeñas secuencias, ajustando la complejidad y los apoyos.",
+      "habilidades": [
+        "Atención",
+        "Memoria",
+        "Seguimiento de consignas"
+      ],
+      "fotografia": "cognitiva"
+    },
+    {
+      "id": "emocional",
+      "nombre": "Emocional",
+      "icono": "heart",
+      "titulo": "Expresarse con confianza.",
+      "texto": "El encuentro acompañado puede ofrecer oportunidades para reconocer y expresar emociones, comunicar comodidad o malestar y participar a un ritmo propio.",
+      "habilidades": [
+        "Expresión emocional",
+        "Confianza",
+        "Comunicación de necesidades"
+      ],
+      "fotografia": "emocional"
+    },
+    {
+      "id": "social",
+      "nombre": "Social",
+      "icono": "handshake",
+      "titulo": "Compartir una experiencia.",
+      "texto": "Las actividades compartidas pueden trabajar la comunicación, la atención conjunta, la cooperación y la espera de turnos, con apoyos adecuados a cada participante.",
+      "habilidades": [
+        "Comunicación",
+        "Cooperación",
+        "Turnos"
+      ],
+      "fotografia": "social"
+    },
+    {
+      "id": "sensorial",
+      "nombre": "Sensorial",
+      "icono": "paw-print",
+      "titulo": "Descubrir sensaciones.",
+      "texto": "La exploración acompañada puede ayudar a reconocer texturas, sonidos y sensaciones de movimiento. Se respeta la tolerancia sensorial y la posibilidad de detenerse.",
+      "habilidades": [
+        "Exploración táctil",
+        "Reconocimiento de sensaciones",
+        "Atención sensorial"
+      ],
+      "fotografia": "sensorial"
+    },
+    {
+      "id": "autonomia",
+      "nombre": "Autonomía",
+      "icono": "check",
+      "titulo": "Participar en las propias decisiones.",
+      "texto": "Elegir un material, expresar una preferencia, pedir ayuda y participar en tareas sencillas son oportunidades para trabajar la iniciativa con los apoyos necesarios.",
+      "habilidades": [
+        "Elección",
+        "Iniciativa",
+        "Petición de ayuda"
+      ],
+      "fotografia": "autonomia"
+    }
+  ],
+  "fotografiaPortada": {
+    "src": "/img/equinoterapia-desarrollo.webp",
+    "width": 1600,
+    "height": 1178,
+    "alt": "Participante con casco realiza una actividad con materiales junto a un equino y el equipo acompañante"
+  },
+  "fotografiasDesarrollo": {
+    "motora": {
+      "src": "/img/desarrollo-motora.webp",
+      "width": 1400,
+      "height": 933,
+      "alt": "Niña con casco rosado extiende los brazos sobre un equino con acompañamiento del equipo"
+    },
+    "emocional": {
+      "src": "/img/desarrollo-emocional.webp",
+      "width": 1400,
+      "height": 933,
+      "alt": "Niña con casco celeste participa sobre un caballo junto al equipo acompañante"
+    },
+    "sensorial": {
+      "src": "/img/desarrollo-sensorial.webp",
+      "width": 1400,
+      "height": 933,
+      "alt": "Niño con casco acaricia el hocico de un caballo con acompañamiento del equipo"
+    },
+    "cognitiva": {
+      "src": "/img/desarrollo-cognitiva.webp",
+      "width": 1400,
+      "height": 1046,
+      "alt": "Niño utiliza material didáctico amarillo sobre un equino con acompañamiento",
+      "autorizada": true,
+      "revisada": true,
+      "revisionSinCasco": true
+    },
+    "social": {
+      "src": "/img/desarrollo-social.webp",
+      "width": 1400,
+      "height": 1046,
+      "alt": "Niña interactúa con integrantes del equipo mientras recibe acompañamiento sobre un equino",
+      "autorizada": true,
+      "revisada": true,
+      "revisionSinCasco": true
+    },
+    "autonomia": {
+      "src": "/img/desarrollo-autonomia.webp",
+      "width": 1400,
+      "height": 933,
+      "alt": "Niño de pie junto a un equino sujeta las riendas con acompañamiento de adultos",
+      "autorizada": true,
+      "revisada": true,
+      "revisionSinCasco": true
+    }
+  }
+}

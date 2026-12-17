@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+const disciplinas = [
+ {nombre:'Psicología',icono:'brain',funciones:['Observar aspectos emocionales y conductuales durante las actividades.','Apoyar la adaptación, atención, comunicación y socialización.','Colaborar en el seguimiento de avances y la orientación familiar, según sus competencias y supervisión.']},
+ {nombre:'Tecnología Médica y Rehabilitación',icono:'activity',funciones:['Apoyar actividades de equilibrio, coordinación y control postural.','Colaborar en actividades de habilidades motoras y posicionamiento adaptado.','Participar en el seguimiento motor según su formación y bajo supervisión.']},
+ {nombre:'Medicina Veterinaria y Zootecnia',icono:'paw-print',funciones:['Colaborar en la observación de la salud equina, higiene y bienestar animal.','Observar señales de estrés y fatiga y comunicarlas al responsable.','Apoyar prácticas de manejo responsable conforme a su formación y supervisión.']},
+ {nombre:'Enfermería',icono:'heart-pulse',funciones:['Observar el estado general de los participantes y comunicar incidencias.','Apoyar la prevención de riesgos y la educación para la salud.','Participar en primeros auxilios según su capacitación, competencias y supervisión.']},
+ {nombre:'Medicina Humana',icono:'stethoscope',funciones:['Colaborar en la orientación sanitaria y la identificación de riesgos.','Participar en la revisión de antecedentes médicos por los canales autorizados, según sus competencias.','Apoyar medidas preventivas y recomendaciones dentro de su ámbito profesional y supervisión.']},
+ {nombre:'Educación y Docencia',icono:'book-open',funciones:['Adaptación de actividades y materiales educativos.','Estimulación del aprendizaje.','Refuerzo de habilidades cognitivas y comunicativas.','Promoción de la inclusión educativa.','Coordinación con el equipo multidisciplinario.']},
+ {nombre:'Carreras afines',icono:'handshake',funciones:['Apoyar actividades educativas y recreativas adaptadas.','Colaborar en materiales didácticos y acciones de inclusión.','Participar en proyectos de mejora conforme a su formación y supervisión.']}
+];
+const enfoques=[
+ ['psicologia','Acompañamiento emocional, conductual y social.','Aportar una mirada atenta a cómo cada participante se comunica, se adapta a las actividades y se relaciona con el entorno y con el equipo.'],
+ ['fisioterapia','Equilibrio, coordinación, movilidad y control postural.','Aportar conocimientos sobre el movimiento y las posibilidades de participación en actividades adaptadas, respetando la evaluación y las indicaciones profesionales. Comprende Terapia Física y Rehabilitación, Fisioterapia y Rehabilitación técnica, Terapia Ocupacional y Terapia del Lenguaje. Cada especialidad aporta desde sus propias competencias, su nivel de formación y la supervisión correspondiente.'],
+ ['veterinaria','Bienestar, cuidado y salud equina.','El equino también necesita cuidado. Esta disciplina aporta una mirada sobre su salud, comodidad y manejo responsable durante el trabajo del programa. Comprende Medicina Veterinaria, Medicina Veterinaria y Zootecnia, y Zootecnia. Las decisiones clínicas veterinarias corresponden a profesionales habilitados.'],
+ ['enfermeria','Prevención, cuidado y apoyo sanitario.','Acompañar el cuidado cotidiano desde la prevención, la observación y la comunicación oportuna de situaciones que requieren atención del equipo responsable. Comprende Enfermería y Enfermería Técnica, con responsabilidades acordes a la formación, las competencias y la supervisión de cada perfil.'],
+ ['medicina','Orientación sanitaria e identificación de factores de riesgo.','Aportar una mirada sanitaria que permita reconocer antecedentes y situaciones relevantes para una participación segura, dentro del ámbito profesional correspondiente.'],
+ ['docencia','Estrategias pedagógicas adaptadas.','Contribuye al desarrollo de habilidades cognitivas, comunicativas, sociales y de aprendizaje mediante estrategias pedagógicas adaptadas a las necesidades de cada participante. Comprende Educación Inicial, Primaria, Especial y otras especialidades educativas.'],
+ ['afines','Apoyo multidisciplinario según sus competencias.','Sumar conocimientos complementarios al trabajo educativo, recreativo y organizativo, con tareas acordes a la formación de cada voluntario y a las necesidades del equipo. Comprende otras carreras universitarias y técnicas relacionadas con el programa.']
+];
+---
+<section id="disciplinas" class="team-disciplines" aria-labelledby="disciplinas-title">
+ <div class="team-section-heading"><p class="eyebrow">DISCIPLINAS Y FUNCIONES</p><h2 id="disciplinas-title">Diferentes disciplinas,<br/><em>un mismo propósito.</em></h2><p>Selecciona una disciplina para explorar sus aportes al programa.</p></div>
+ <div class="team-explorer" data-team-explorer>
+  <div class="team-discipline-tabs" role="tablist" aria-label="Disciplinas del equipo" aria-orientation="vertical">{disciplinas.map((d,i)=><button type="button" role="tab" id={`disc-tab-${enfoques[i][0]}`} aria-controls={`disc-panel-${enfoques[i][0]}`} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1}><span class="team-tab-icon"><Icon name={d.icono} size={23}/></span><span>{d.nombre}</span><Icon name="external" size={15}/></button>)}</div>
+  <div class="team-discipline-panels">{disciplinas.map((d,i)=><div class="team-discipline-panel" role="tabpanel" id={`disc-panel-${enfoques[i][0]}`} aria-labelledby={`disc-tab-${enfoques[i][0]}`} tabindex="0" hidden={i!==0}><span class="team-panel-icon"><Icon name={d.icono} size={34}/></span><p class="eyebrow">{String(i+1).padStart(2,'0')} / {String(disciplinas.length).padStart(2,'0')}</p><h3>{d.nombre}</h3><p class="team-discipline-focus">{enfoques[i][1]}</p><p>{enfoques[i][2]}</p><ul>{d.funciones.map(f=><li><Icon name="check" size={17}/><span>{f}</span></li>)}</ul></div>)}</div>
+ </div>
+ <aside class="team-scope" aria-labelledby="team-scope-title"><h3 id="team-scope-title">Competencias, formación y supervisión.</h3><div><p><strong>Estudiantes y voluntarios en formación</strong>Participan en tareas de apoyo y observación acordes a su nivel de formación, con la supervisión correspondiente. No ejercen funciones clínicas autónomas.</p><p><strong>Profesionales</strong>Los aportes especializados y las decisiones que requieran habilitación corresponden a profesionales habilitados, dentro de sus competencias y en coordinación con el equipo.</p></div></aside>
+ <noscript><style>.team-page .team-discipline-tabs{display:none}.team-page .team-discipline-panels{display:block}.team-page .team-discipline-panel[hidden]{display:block!important;visibility:visible}.team-page .team-discipline-panel{margin-bottom:20px}</style></noscript>
+</section>
+<script>
+const explorer=document.querySelector('[data-team-explorer]');
+if(explorer){
+ const tabs=[...explorer.querySelectorAll('[role="tab"]')],panels=[...explorer.querySelectorAll('[role="tabpanel"]')];
+ const select=(index,focus=false)=>{tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});if(focus)tabs[index].focus();};
+ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',event=>{let index=i;if(['ArrowDown','ArrowRight'].includes(event.key))index=(i+1)%tabs.length;else if(['ArrowUp','ArrowLeft'].includes(event.key))index=(i+tabs.length-1)%tabs.length;else if(event.key==='Home')index=0;else if(event.key==='End')index=tabs.length-1;else return;event.preventDefault();select(index,true);});});
+ const responsive=matchMedia('(max-width:700px)');const syncOrientation=()=>explorer.querySelector('[role="tablist"]').setAttribute('aria-orientation',responsive.matches?'horizontal':'vertical');syncOrientation();responsive.addEventListener('change',syncOrientation);
+}
+</script>

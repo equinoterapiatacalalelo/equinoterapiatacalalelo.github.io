@@ -1,0 +1,67 @@
+[
+  {
+    "title": "Informe médico, diagnóstico o Certificado de Discapacidad",
+    "items": [
+      "La condición o diagnóstico podrá acreditarse mediante informe médico, diagnóstico emitido por el especialista tratante o Certificado de Discapacidad.",
+      "Para condiciones neurológicas o del neurodesarrollo, de preferencia documentación emitida por neuropediatra.",
+      "En caso de discapacidad motora, documentación emitida por médico fisiatra, neuropediatra, traumatólogo u otro especialista, según corresponda.",
+      "Cuando exista medicación, antecedentes de convulsiones, comorbilidades, restricciones físicas u otras condiciones relevantes, deberá presentarse documentación médica que permita conocer dichas consideraciones para la seguridad del participante.",
+      "Los informes o diagnósticos médicos deberán encontrarse actualizados durante el año en curso."
+    ],
+    "principal": true
+  },
+  {
+    "title": "Constancia de buena salud física",
+    "items": [
+      "Emitida por médico general o pediatra.",
+      "Documento actualizado del año en curso.",
+      "Debe acreditar que el participante se encuentra en condiciones para realizar actividad física supervisada y participar en actividades asistidas con equinos."
+    ],
+    "principal": false
+  },
+  {
+    "title": "Informe o recomendación psicológica",
+    "items": [
+      "Puede presentarse informe psicológico o recomendación del profesional que atiende al participante.",
+      "Debe brindar información relevante sobre aspectos emocionales, conductuales, sensoriales o de adaptación.",
+      "Deberá haber sido emitido durante el año en curso."
+    ],
+    "principal": false
+  },
+  {
+    "title": "Seguro de salud",
+    "items": [
+      "Especificar el tipo de seguro de salud: SIS, EsSalud, seguro particular u otro.",
+      "El solicitante deberá indicar que dicho seguro se encuentra activo al momento de la inscripción.",
+      "Esta información será registrada para casos de emergencia, atención inmediata o eventual derivación médica."
+    ],
+    "principal": false
+  },
+  {
+    "title": "Documentos personales",
+    "items": [
+      "Copia del DNI del participante.",
+      "Copia del DNI del padre, madre o tutor legal.",
+      "Una (01) foto tamaño carné.",
+      "Copia del Carné CONADIS, si cuenta con él."
+    ],
+    "principal": false
+  },
+  {
+    "title": "Carné de vacunación",
+    "items": [
+      "Para menores de cinco años.",
+      "Actualizado según corresponda."
+    ],
+    "principal": false
+  },
+  {
+    "title": "Consentimiento informado",
+    "items": [
+      "Formato oficial proporcionado por el Área Administrativa del programa.",
+      "Será entregado durante el proceso de admisión.",
+      "Deberá ser firmado por el padre, madre o tutor legal del participante."
+    ],
+    "principal": false
+  }
+]

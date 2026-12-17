@@ -1,0 +1,8 @@
+---
+const {tipo}=Astro.props;
+---
+<svg viewBox="0 0 240 190" fill="none" stroke="var(--diagram-blue,#0755a5)" stroke-width="5.5" stroke-linecap="round" aria-hidden="true" class={`movement-diagram diagram-${tipo}`}>
+ {tipo==='calor'&&<><circle cx="120" cy="94" r="46" fill="#08234c" fill-opacity=".15" stroke="none"/><g stroke="#d4a636" stroke-width="3"><circle cx="120" cy="94" r="76" opacity=".45"/><circle cx="120" cy="94" r="56" opacity=".65"/><circle cx="120" cy="94" r="36" opacity=".85"/></g><path d="M100 54C111 88 81 106 108 137M128 54C139 88 109 106 136 137"/></>}
+ {tipo==='ritmo'&&<><path d="M20 104H220" stroke="#9baebf" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="butt"/><path d="M20 104C37 46 53 46 70 104S103 162 120 104S153 46 170 104S203 162 220 104" stroke-linecap="butt"/><circle cx="120" cy="104" r="12" fill="#ffd52b" stroke="none"/></>}
+ {tipo==='espacio'&&<><path d="M120 105V31M109 43L120 30L131 43M120 105L51 140M56 126L50 141L68 141M120 105L189 140M172 141L190 141L184 126" stroke-linecap="butt"/><ellipse cx="120" cy="105" rx="56" ry="26" stroke="#d4a636" stroke-width="2" stroke-dasharray="8 6"/><circle cx="120" cy="105" r="12" fill="#ffd52b" stroke="none"/></>}
+</svg>

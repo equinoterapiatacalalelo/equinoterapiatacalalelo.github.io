@@ -1,0 +1,35 @@
+{
+  "name": "equinoterapia-tacala",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "dev:stop": "astro dev stop",
+    "preview:stop": "astro preview stop",
+    "test:rules": "firebase emulators:exec --project demo-equinoterapia-tacala --only firestore \"node --test tests/firestore.rules.test.mjs\"",
+    "dev:firebase": "firebase emulators:start --project demo-equinoterapia-tacala --only firestore,auth",
+    "testimonios:seed": "node scripts/testimonios-fixtures.mjs --seed",
+    "testimonios:clean": "node scripts/testimonios-fixtures.mjs --clean",
+    "dev:real": "PUBLIC_FIREBASE_EMULATORS=false astro dev --host localhost --port 4321",
+    "test:carousel": "node --test tests/carousel.test.mjs",
+    "test:integration": "firebase emulators:exec --project demo-equinoterapia-tacala --only firestore,auth \"node --test tests/testimonios.integration.test.mjs\"",
+    "dev:demo": "PUBLIC_FIREBASE_EMULATORS=true astro dev --host localhost --port 4323 --ignore-lock"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "firebase": "^13.5.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-tools": "^15.40.0",
+    "jsdom": "^31.3.0"
+  },
+  "overrides": {
+    "firebase-tools": {
+      "tar": "^8.1.8"
+    }
+  }
+}

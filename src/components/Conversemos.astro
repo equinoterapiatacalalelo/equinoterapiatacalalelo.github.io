@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import enlaces from '../data/enlaces.json';
+---
+<div class="contact-anchor container"><div class="contact-widget" data-contact-widget>
+ <nav id="contact-menu" class="contact-menu" aria-label="Canales de contacto" hidden>
+ <p>¿Cómo podemos orientarte?</p>
+ {enlaces.whatsapp && <a href={enlaces.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="chat"/>WhatsApp</a>}
+ <a href={`mailto:${enlaces.correo}`}><Icon name="mail"/>Correo institucional</a>
+ <a href="/inscripciones/">Consultar inscripciones</a>
+ <a href="/equipo/#voluntariado">Consultar voluntariado</a>
+ </nav>
+ <button class="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-menu"><Icon name="chat" size={23}/><span>Conversemos</span><Icon name="chevron" size={16}/></button>
+</div></div>

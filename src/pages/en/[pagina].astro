@@ -1,0 +1,6 @@
+---
+import Page from '../[pagina].astro';
+import {paginas} from '../../data/paginas.js';
+export function getStaticPaths(){return paginas.map(p=>({params:{pagina:p.slug},props:{p}}));}
+---
+<Page {...Astro.props}/>

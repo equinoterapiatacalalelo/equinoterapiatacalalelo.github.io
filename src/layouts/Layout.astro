@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import '../styles/theme.css';
+import Icon from '../components/Icon.astro';
+import Conversemos from '../components/Conversemos.astro';
+import CanalesOficiales from '../components/CanalesOficiales.astro';
+import enlaces from '../data/enlaces.json';
+import voluntariado from '../data/voluntariado.json';
+const {title='Cada paso es único',description='EQUINOTERAPIA TACALÁ. Programa de proyección social de la Policía Nacional del Perú en Chorrillos, Lima. Inclusión y acompañamiento individual.',path='/',noindex=false}=Astro.props;
+const inEnglish = Astro.currentLocale === 'en';
+const englishPath = path === '/404.html' ? '/en/404/' : '/en' + path;
+const canonical = new URL(inEnglish ? englishPath : path, Astro.site);
+const officialLogo={src:'/icons/programa.png?v=20261210',width:1127,height:1396,alt:'Logotipo oficial de Equinoterapia TACALÁ'};
+const menu=[
+ {label:'Inicio',href:'/'},
+ {label:'Nosotros',href:'/nosotros/',items:[['Nuestra historia','/nosotros/#historia'],['Misión, visión y valores','/nosotros/#mision-vision-valores']]},
+ {label:'Equinoterapia',href:'/equinoterapia/',items:[['¿Qué es la equinoterapia?','/equinoterapia/#que-es'],['Principios del movimiento equino','/equinoterapia/#principios'],['Áreas de desarrollo','/equinoterapia/#desarrollo'],['¿A quiénes atendemos?','/equinoterapia/#atencion'],['Bienestar y seguridad','/equinoterapia/#bienestar'],['Experiencia con Oso','/equinoterapia/#explora-oso']]},
+ {label:'Nuestros equinos',href:'/equinos/',items:[['Oso','/equinos/#oso'],['Lector','/equinos/#lector'],['Trujillano','/equinos/#trujillano']]},
+ {label:'Equipo multidisciplinario',href:'/equipo/',items:[['Conoce nuestro equipo','/equipo/#conoce-equipo'],['Disciplinas y funciones','/equipo/#disciplinas'],['Formación y capacitación','/equipo/#formacion'],['Requisitos del voluntariado','/equipo/#requisitos'],...(voluntariado.codigoHonor?[['Código de Honor','/equipo/#codigo-honor']]:[]),['Convocatoria de voluntarios','/convocatorias/#voluntarios']]},
+ {label:'Inscripciones',href:'/inscripciones/',items:[['Convocatoria de participantes','/convocatorias/#participantes'],['Requisitos de inscripción','/inscripciones/#requisitos'],['Preguntas frecuentes','/preguntas-frecuentes/']]},
+ {label:'Historias',href:'/historias/'},
+ {label:'Contacto',href:'/contacto/'}
+];
+const activeChild = path === '/convocatorias/' ? '/convocatorias/#participantes'
+ : path === '/preguntas-frecuentes/' ? path : undefined;
+---
+<!doctype html><html lang={inEnglish ? 'en' : 'es'} data-theme="light"><head><meta charset="UTF-8"/>{noindex&&<meta name="robots" content="noindex,nofollow,noarchive"/>}<meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#08234C"/><title>{title} | Equinoterapia TACALÁ</title><link rel="canonical" href={canonical}/><link rel="alternate" hreflang="es" href={new URL(path,Astro.site)}/><link rel="alternate" hreflang="en" href={new URL(englishPath,Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL(path,Astro.site)}/><link rel="icon" type="image/png" href={officialLogo.src}/><link rel="apple-touch-icon" href={officialLogo.src}/><meta property="og:type" content="website"/><meta property="og:title" content={`${title} | Equinoterapia TACALÁ`}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(officialLogo.src,Astro.site)}/><meta property="og:image:type" content="image/png"/><meta property="og:image:width" content={officialLogo.width}/><meta property="og:image:height" content={officialLogo.height}/><meta property="og:image:alt" content={officialLogo.alt}/><meta property="og:locale" content="es_PE"/><meta name="twitter:card" content="summary"/><meta name="twitter:image" content={new URL(officialLogo.src,Astro.site)}/><meta name="twitter:image:alt" content={officialLogo.alt}/>
+<script is:inline>const root=document.documentElement;try{if(location.pathname==='/'&&localStorage.getItem('tacala-language')==='en')location.replace('/en/'+location.search+location.hash)}catch{}root.dataset.calm=String(matchMedia('(prefers-reduced-motion: reduce)').matches);try{root.dataset.theme=localStorage.getItem('tacala-theme')==='dark'?'dark':'light'}catch{root.dataset.theme='light'}</script>
+</head><body>
+<a class="skip-link" href="#contenido">Ir al contenido</a><div class="reading-progress" aria-hidden="true"></div>
+<div class="quick-toolbar"><div class="container toolbar-row"><nav class="toolbar-socials" aria-label="Redes sociales oficiales"><CanalesOficiales compact/></nav><div class="toolbar-actions"><button type="button" class="toolbar-search" data-search-open aria-label="Buscar" title="Buscar"><Icon name="search" size={20}/></button><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Activar modo oscuro" title="Activar modo oscuro"><span data-theme-icon="moon"><Icon name="moon" size={20}/></span><span data-theme-icon="sun"><Icon name="sun" size={20}/></span></button><nav class="language-switch" aria-label={inEnglish ? 'Language' : 'Idioma'} data-language-switch><a href={path} lang="es" hreflang="es" aria-label="Español" aria-current={!inEnglish ? 'true' : undefined}>ES</a><span aria-hidden="true">|</span><a href={englishPath} lang="en" hreflang="en" aria-label="English" aria-current={inEnglish ? 'true' : undefined}>EN</a></nav></div></div></div>
+<header class="site-header"><div class="container header-row"><a class="brand" href="/" aria-label="Equinoterapia TACALÁ, inicio"><img src={officialLogo.src} width={officialLogo.width} height={officialLogo.height} alt={officialLogo.alt} fetchpriority="high"/><span><span>EQUINOTERAPIA</span><strong>TACALÁ</strong></span></a>
+<button class="icon-button mobile-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir navegación"><Icon name="menu"/></button>
+<nav id="main-nav" aria-label="Navegación principal">{menu.map((item,i)=>item.items ? <div class="nav-group"><a class="nav-category" href={item.href} aria-current={path===item.href?'page':item.items.some(([,href])=>href===activeChild)?'true':undefined}>{item.label}</a><button class="nav-toggle" type="button" aria-label={`Mostrar opciones de ${item.label}`} aria-expanded="false" aria-controls={`nav-submenu-${i}`}><Icon name="chevron" size={14}/></button><div id={`nav-submenu-${i}`} class="nav-submenu" hidden>{item.items.map(([label,href])=><a href={href} aria-current={href===activeChild?(href.includes('#')?'location':'page'):undefined}>{label}</a>)}</div></div> : <a href={item.href} aria-current={path===item.href?'page':undefined}>{item.label}</a>)}</nav>
+{enlaces.intranet ? <a class="intranet-cta" href={enlaces.intranet} target="_blank" rel="noopener noreferrer"><Icon name="lock-keyhole" size={18}/>INTRANET</a> : <button type="button" class="intranet-cta" aria-disabled="true" aria-describedby="intranet-pending"><Icon name="lock-keyhole" size={18}/>INTRANET</button>}
+<span id="intranet-pending" class="sr-only">Acceso no disponible. La URL oficial está pendiente de confirmación.</span>
+</div></header>
+<main id="contenido" tabindex="-1"><slot/></main>
+<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><div class="seals"><img src="/icons/pnp.png" alt="Policía Nacional del Perú" width="55" height="65" loading="lazy"/><img class="footer-program-logo" src={officialLogo.src} width={officialLogo.width} height={officialLogo.height} alt={officialLogo.alt} loading="lazy"/><img src="/icons/tacala.png" alt="Unidad de Policía Montada TACALÁ" width="60" height="65" loading="lazy"/></div><h2>EQUINOTERAPIA TACALÁ</h2><p>Inclusión, respeto y vocación de servicio.</p><p class="footer-institution">Policía Nacional del Perú<br/>Unidad de Policía Montada TACALÁ</p><span class="eyebrow">HURACÁN DEL SUR</span></div><nav class="footer-navigation" aria-label="Navegación del pie"><div class="footer-shortcuts">{menu.filter(item=>!item.items).map(item=><a href={item.href} aria-current={path===item.href?'page':undefined}>{item.label}</a>)}</div>{menu.filter(item=>item.items).map(item=><div><h3><a href={item.href}>{item.label}</a></h3>{item.items.map(([label,href])=><a href={href}>{label}</a>)}</div>)}</nav><div><h3>Canales oficiales</h3><CanalesOficiales/></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Equinoterapia TACALÁ</span><span>Chorrillos · Lima · Perú</span><span class="creator-credit"><img src="/icons/hydrox.png" width="34" height="34" alt="" loading="lazy"/><span><strong><a href="https://www.instagram.com/nexus125.lab/" target="_blank" rel="noopener noreferrer">NEXUS125</a></strong></span></span></div><Conversemos/></footer>
+<button class="back-top icon-button" aria-label="Volver arriba" type="button" hidden><Icon name="up"/></button>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">¿Qué estás buscando?</h2><button class="icon-button" type="button" data-close aria-label="Cerrar búsqueda"><Icon name="close"/></button></div><label for="search-query">Buscar en TACALÁ</label><input id="search-query" type="search" placeholder="Equinos, inscripciones, voluntariado…" autocomplete="off"/><p id="search-status" role="status"></p><div id="search-results"></div></dialog>
+<style>
+.language-switch { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; white-space: nowrap; }
+.language-switch a { color: inherit; padding: .25rem .1rem; }
+.language-switch a[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+</style>
+<script>
+import '../scripts/site.js';
+const languageSwitch = document.querySelector('[data-language-switch]');
+if (languageSwitch) {
+  const remember = language => { try { localStorage.setItem('tacala-language', language); } catch {} };
+  if (document.documentElement.lang === 'en') remember('en');
+  const syncDestination = () => {
+    for (const link of languageSwitch.querySelectorAll('a')) {
+      const url = new URL(link.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      link.href = url.href;
+    }
+  };
+  syncDestination();
+  window.addEventListener('hashchange', syncDestination);
+  languageSwitch.addEventListener('click', event => {
+    const link = event.target.closest('a[hreflang]');
+    if (link) remember(link.hreflang);
+  });
+  if (document.documentElement.lang === 'en') import('../i18n/dom.js').then(({ localizeLiveMessages }) => localizeLiveMessages(document));
+}
+</script>
+</body></html>

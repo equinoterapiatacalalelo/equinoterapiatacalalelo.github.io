@@ -1,0 +1,14 @@
+---
+const {vista={x:0,y:0,width:1536,height:1024}}=Astro.props;
+---
+<!-- Modelo educativo generado a partir de la referencia aportada; no es una fotografía oficial de Oso. -->
+<svg class="horse-svg oso-photograph" viewBox={`${vista.x} ${vista.y} ${vista.width} ${vista.height}`} role="img" aria-labelledby="horse-title horse-desc">
+ <title id="horse-title">Modelo realista para la experiencia educativa con Oso</title>
+ <desc id="horse-desc">Caballo moro de perfil, basado en el modelo visual aportado. Representación educativa generada, con seis puntos para explorar actividades acompañadas; no es una fotografía oficial de Oso.</desc>
+ <defs>
+  <mask id="oso-model-mask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><image href="/img/oso-modelo-interactivo.webp" width="1536" height="1024"/></mask>
+  <radialGradient id="oso-caress-light"><stop stop-color="#fff6bf" stop-opacity=".65"/><stop offset=".5" stop-color="#ffd52b" stop-opacity=".22"/><stop offset="1" stop-color="#ffd52b" stop-opacity="0"/></radialGradient>
+ </defs>
+ <image href="/img/oso-modelo-interactivo.webp" width="1536" height="1024"/>
+ <g mask="url(#oso-model-mask)" aria-hidden="true"><circle class="oso-caress" r="110" fill="url(#oso-caress-light)"/></g>
+</svg>

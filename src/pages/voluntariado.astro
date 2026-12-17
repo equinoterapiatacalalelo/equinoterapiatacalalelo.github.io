@@ -1,0 +1,6 @@
+---
+const inEnglish=Astro.currentLocale==='en';
+const team=inEnglish?'/en/equipo/':'/equipo/';
+const destination=team+'#voluntariado';
+---
+<!doctype html><html lang={inEnglish?'en':'es'}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Voluntariado | TACALÁ</title><link rel="canonical" href={new URL(team,Astro.site)}/><meta name="robots" content="noindex"/><noscript><meta http-equiv="refresh" content={`0;url=${destination}`}/></noscript><script is:inline define:vars={{team}}>const targets={'#requisitos':'requisitos','#conoce-voluntariado':'conoce-equipo'};location.replace(team+'#'+(targets[location.hash]||'voluntariado'));</script></head><body><p>El voluntariado forma parte de <a href={destination}>Equipo multidisciplinario</a>.</p></body></html>

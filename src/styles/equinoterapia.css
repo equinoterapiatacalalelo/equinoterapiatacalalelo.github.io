@@ -1,0 +1,120 @@
+/* Dirección editorial exclusiva de Equinoterapia. */
+.therapy-hero{background:var(--pale);padding:26px 0 0}
+.therapy-hero .breadcrumbs{margin-bottom:28px}
+.therapy-hero-scene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:28px 0 44px;background:var(--theme-surface,#edf4fb)}
+.therapy-hero-scene figure{grid-column:2;grid-row:1;margin:0;position:relative;border-bottom:3px solid var(--gold)}
+.therapy-hero-scene figure img{display:block;width:100%;height:auto;object-fit:contain;border-radius:3px;box-shadow:0 14px 34px #08234c16}
+
+.therapy-hero-copy{grid-column:1;grid-row:1;min-width:0;padding:16px 0}
+.therapy-hero h1{font-size:clamp(2.35rem,3.3vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:0 0 26px}
+.therapy-hero h1 em{font-weight:400;color:var(--blue)}
+.therapy-hero-copy>p:not(.eyebrow){max-width:43ch;font-size:1.06rem;line-height:1.8;margin-bottom:25px}
+.page-equinoterapia+.page-content{padding-top:40px;padding-bottom:40px}
+.therapy-page{--therapy-surface:var(--theme-surface,#f1f6fc);--therapy-raised:var(--theme-raised,#fff)}
+.therapy-page h2{font-size:clamp(2rem,3.3vw,3.1rem);line-height:1.15}
+.therapy-page h2 em{font-weight:400;color:var(--blue)}
+.therapy-intro{padding-bottom:16px}
+.therapy-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.therapy-intro-grid h2{margin:0}
+.therapy-intro-grid p{margin-bottom:16px}
+.therapy-page .therapy-note{font-size:.84rem;line-height:1.8;color:var(--muted);max-width:96ch;margin-top:22px}
+.therapy-section{padding:40px 0;border-top:1px solid var(--line)}
+.therapy-heading{max-width:850px;margin-bottom:32px}
+.therapy-heading h2{margin-bottom:20px}
+.therapy-heading>p:last-child:not(.eyebrow){max-width:67ch}
+.movement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.movement-card{padding:24px;background:var(--therapy-surface);border-bottom:2px solid var(--line)}
+.movement-label{display:flex;justify-content:space-between;font-size:.63rem;letter-spacing:.1em;color:var(--muted)}
+.movement-label>span:first-child{font-weight:700;color:var(--blue)}
+.movement-diagram{display:block;width:100%;height:200px;margin:12px 0 20px;color:var(--blue)}
+.movement-card h3{font-size:1.45rem;margin:0 0 16px;font-family:var(--serif);color:var(--theme-heading,var(--navy))}
+.movement-card p{font-size:.92rem;line-height:1.85;margin:0}
+.therapy-sources{max-width:850px;font-size:.76rem;color:var(--muted);margin-top:16px}
+.therapy-sources summary{padding:8px 0;width:max-content}
+.therapy-sources a{display:block;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+@keyframes therapy-wave{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-4px);opacity:.6}}
+@media(prefers-reduced-motion:no-preference){.movement-card:not(.reveal-pending) .diagram-motion{animation:therapy-wave 4s ease-in-out 3;transform-origin:center}}
+.development-grid{max-width:100%}.development-explorer{width:100%}
+.development-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.development-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:17px 8px;min-height:82px;border:1px solid var(--line);background:var(--therapy-raised);border-radius:3px;font-size:.85rem;transition:background .2s,color .2s,border-color .2s}
+.development-tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px var(--gold)}
+.development-tabs button:hover{border-color:var(--blue)}
+.development-tabs button[aria-selected=true] svg{color:var(--gold)}
+.development-panel{padding:26px 28px;background:var(--therapy-surface);border-left:2px solid var(--gold);min-height:240px}
+.development-panel[hidden]{display:none}
+.development-panel h3{font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.2;color:var(--theme-heading,var(--navy));margin-bottom:22px}
+.development-panel>p:not(.eyebrow){font-size:.98rem;line-height:1.85}
+.development-panel .eyebrow{margin-bottom:16px}
+.development-panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:9px 16px;margin:25px 0 0;padding:0}
+.development-panel li{display:flex;align-items:center;gap:7px;font-size:.76rem}
+.development-panel li svg{color:var(--blue)}
+.development-note{font-size:.78rem;color:var(--muted);margin:20px 0 0;max-width:54ch}
+@keyframes area-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.development-panel:not([hidden]){animation:area-in .28s ease both}}
+.therapy-conditions{list-style:none;margin:30px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.therapy-conditions li{display:flex;align-items:baseline;gap:14px;padding:21px 0;border-bottom:1px solid var(--line);font-size:1rem}
+.therapy-conditions svg{color:var(--blue);align-self:center}
+.therapy-assessment{display:flex;align-items:start;gap:22px;background:var(--therapy-surface);padding:28px 30px;border-left:3px solid var(--gold)}
+.therapy-assessment>svg{color:var(--blue);margin-top:5px}
+.therapy-assessment h3{font-size:1.2rem;color:var(--theme-heading,var(--navy));margin-bottom:12px}
+.therapy-assessment p{max-width:80ch;font-size:.94rem;margin-bottom:18px}
+.therapy-welfare{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:30px;padding:26px 30px;background:linear-gradient(125deg,#08234c,#163a65);color:#edf4fc;margin:0 0 32px}
+.therapy-welfare h2{color:#fff;font-size:2rem;margin:0}
+.therapy-welfare .eyebrow{color:var(--gold)}
+.therapy-welfare p{font-size:.95rem;line-height:1.85}
+.therapy-welfare p+p{margin-top:18px}
+@media(max-width:1000px){.therapy-hero-scene{gap:28px}.therapy-hero-copy{padding:12px 0}.therapy-hero h1{font-size:clamp(2.15rem,3.5vw,3rem)}.movement-grid{gap:16px}.movement-card{padding:18px}.development-grid{gap:30px}.development-tabs{gap:7px}.development-tabs button{font-size:.77rem}.development-panel{padding:24px 20px;min-height:250px}}
+@media(max-width:700px){.therapy-hero{padding-top:20px}.therapy-hero .breadcrumbs{margin-bottom:20px}.therapy-hero-scene{grid-template-columns:1fr;gap:24px;padding:0 0 28px}.therapy-hero-scene figure{grid-column:1;grid-row:2;width:100%;margin:0}.therapy-hero-scene figure img{height:auto;object-fit:contain}.therapy-hero-copy{grid-column:1;grid-row:1;padding:12px 0 0}.therapy-hero h1{font-size:clamp(2.25rem,8.7vw,3.2rem)}.therapy-hero-copy>p:not(.eyebrow){font-size:.98rem}.therapy-hero-copy .text-link{font-size:.85rem}.therapy-hero-copy .eyebrow{font-size:.6rem}.page-equinoterapia+.page-content{padding-top:36px;padding-bottom:38px}.therapy-intro-grid{grid-template-columns:1fr;gap:24px}.therapy-section{padding:36px 0}.therapy-heading{margin-bottom:24px}.therapy-page h2{font-size:2rem}.movement-grid{grid-template-columns:1fr;gap:16px}.movement-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 18px;padding:20px}.movement-label{grid-column:1/-1}.movement-card .movement-diagram{grid-column:1;grid-row:2/4;height:110px;margin:0;align-self:center}.movement-card h3{grid-column:2;font-size:1.3rem;margin:0}.movement-card p{grid-column:2;font-size:.85rem}.development-grid{grid-template-columns:1fr;gap:24px}.development-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.development-tabs button{font-size:.8rem;padding:14px 6px}.development-panel{min-height:270px;padding:25px 20px}.development-panel h3{font-size:1.9rem}.therapy-conditions{grid-template-columns:1fr;margin:18px 0 26px}.therapy-conditions li{padding:18px 0;font-size:.94rem}.therapy-assessment{padding:24px 20px;gap:14px}.therapy-welfare{grid-template-columns:1fr;gap:18px;padding:24px 20px;margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){.therapy-page .diagram-motion,.therapy-page .development-panel{animation:none!important}.therapy-page .development-tabs button{transition:none}}
+html[data-calm=true] .therapy-page :is(.diagram-motion,.development-panel){animation:none!important}
+
+html[data-theme=dark] .therapy-page{--diagram-blue:#2783d1}
+
+/* Un único explorador: foto y relato cambian juntos, sin modificar su altura. */
+.therapy-page .development-panels{display:grid;isolation:isolate}
+.therapy-page .development-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:center;min-width:0;padding:0;min-height:0}
+.therapy-page .development-panel[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+.development-area-photo{margin:0;aspect-ratio:1400/933;align-self:center;overflow:hidden;background:var(--therapy-surface);border-radius:3px}
+.development-area-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none}
+.development-panel-content{min-width:0;padding:28px 30px}
+.therapy-page .development-panel-content>p:not(.eyebrow){font-size:.96rem;line-height:1.85}
+.therapy-page .development-panel:not([hidden]){z-index:1}
+@media(max-width:1000px){.development-panel-content{padding:24px}.therapy-page .development-panel h3{font-size:1.9rem}}
+@media(max-width:700px){.therapy-page .development-panel{grid-template-columns:1fr;align-content:start}.development-area-photo{width:100%}.development-panel-content{padding:24px 20px}.therapy-page .development-panel h3{font-size:1.85rem}}
+
+/* Oso: encuadre del mismo recurso y puntos sobre el mismo plano SVG. */
+.therapy-page .oso-sessions .oso-experience{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.therapy-page .oso-sessions .oso-canvas{align-self:center;padding:12px 14px 0}
+.therapy-page .oso-sessions .horse-stage{max-width:none;width:100%}
+.therapy-page .oso-sessions .oso-information{padding:28px}
+@media(max-width:1000px){.therapy-page .oso-sessions .oso-experience{grid-template-columns:1fr}.therapy-page .oso-sessions .horse-stage{max-width:680px;margin-inline:auto}.therapy-page .oso-sessions .oso-information{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.therapy-page .oso-sessions .oso-canvas{padding:8px 4px 0}.therapy-page .oso-sessions .oso-information{padding:24px 20px}}
+
+/* Acabado envolvente: la imagen conserva su encuadre, sin texto superpuesto. */
+html[data-theme] .therapy-hero.page-equinoterapia{--hero-wash:#eef5fc;--hero-edge:#fff;--hero-glow:#cbdff1;background:linear-gradient(180deg,var(--hero-wash) 0%,var(--hero-wash) 72%,var(--hero-edge) 100%);overflow:clip}
+html[data-theme=dark] .therapy-hero.page-equinoterapia{--hero-wash:#0b1e35;--hero-edge:#071526;--hero-glow:#1d466f}
+.therapy-hero .therapy-hero-scene{position:relative;isolation:isolate;background:transparent;padding-top:18px;gap:44px}
+.therapy-hero .therapy-hero-scene:before{content:'';position:absolute;inset:-30px -40px 0 32%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 65% 48%,var(--hero-glow),transparent 70%);opacity:.65}
+.therapy-hero .therapy-hero-scene figure{width:calc(100% + 32px);margin-inline:-16px;border:0}
+.therapy-hero .therapy-hero-scene figure img{border-radius:0;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}
+.therapy-hero .therapy-hero-copy{position:relative;z-index:1}
+
+/* Selector editorial: iconos legibles y un estado activo común a ambos temas. */
+.therapy-page .development-tabs button{position:relative;overflow:hidden;border-radius:9px;background:linear-gradient(145deg,var(--therapy-raised),var(--therapy-surface));border-color:var(--line);transition:background .22s,border-color .22s,box-shadow .22s}
+.therapy-page .development-tabs button svg{color:var(--blue);background:#0755a50c;border-radius:7px;box-sizing:content-box;padding:5px;transition:color .22s,background-color .22s}
+.therapy-page .development-tabs button:after{content:'';position:absolute;bottom:0;left:24%;right:24%;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .22s ease}
+.therapy-page .development-tabs button[aria-selected=true]{background:linear-gradient(135deg,#08234c,#173b66);border-color:#31547d;color:#fff;box-shadow:0 5px 14px #08234c16}
+.therapy-page .development-tabs button[aria-selected=true] svg{color:var(--gold);background:#ffd52b14}
+.therapy-page .development-tabs button[aria-selected=true]:after{transform:scaleX(1)}
+.therapy-page .development-tabs button:hover{border-color:var(--blue);box-shadow:0 5px 14px #08234c12}
+.therapy-page .development-panel:not([hidden]){animation-duration:.32s}
+
+/* La misma representación de Oso ocupa el espacio que antes era margen. */
+.therapy-page .oso-sessions .oso-experience{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.therapy-page .oso-sessions .oso-canvas{padding:4px 6px 0}
+.therapy-page .oso-sessions .oso-information{padding:24px}
+.therapy-page .oso-sessions .oso-photo-caption{padding:6px 0 12px}
+@media(max-width:1000px){.therapy-page .oso-sessions .oso-experience{grid-template-columns:1fr}.therapy-page .oso-sessions .horse-stage{max-width:720px}}
+@media(max-width:700px){.therapy-hero .therapy-hero-scene{gap:20px;padding-top:0}.therapy-hero .therapy-hero-scene:before{inset:40% -35px 0 0}.therapy-hero .therapy-hero-scene figure{width:calc(100% + 20px);margin-inline:-10px}.therapy-hero .therapy-hero-scene figure img{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}.therapy-page .oso-sessions .oso-canvas{padding:4px 0 0}.therapy-page .oso-sessions .oso-information{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.therapy-page .development-tabs button,.therapy-page .development-tabs button svg,.therapy-page .development-tabs button:after{transition:none}.therapy-page .development-panel:not([hidden]){animation:none}}
+html[data-calm=true] .therapy-page .development-tabs :is(button,svg,button:after){transition:none}

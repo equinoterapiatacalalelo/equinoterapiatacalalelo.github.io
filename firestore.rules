@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn() { return request.auth != null; }
+  function admin() {
+   return signedIn() && request.auth.token.email == 'equinoterapiatacalalelo@gmail.com'
+    && request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider == 'google.com';
+  }
+  function submissionPath(id) { return /databases/$(database)/documents/testimonialSubmissions/$(id); }
+  function publicPath(id) { return /databases/$(database)/documents/publicTestimonials/$(id); }
+  function throttlePath(uid) { return /databases/$(database)/documents/testimonialLimits/$(uid); }
+  function displayName(d) {
+   let names = d.fullName.split(' ');
+   return d.identity == 'completo' ? d.fullName : d.identity == 'nombre' ? names[0] : d.identity == 'iniciales' ? (names[0][0] + '.' + names[names.size()-1][0] + '.').upper() : 'Anónimo';
+  }
+  function privateImagePath(id) { return /databases/$(database)/documents/testimonialImagesPrivate/$(id); }
+  function publicImagePath(id) { return /databases/$(database)/documents/testimonialImagesPublic/$(id); }
+  function googlePhotoURL(url) {
+   return url is string && url.size() <= 2048
+    && url.matches('https://(lh[0-9]+[.]googleusercontent[.]com|[a-z0-9-]+[.]ggpht[.]com)/[^ ]*');
+  }
+  function validProfile(d) {
+   return d.get('photoConsent',false) is bool && (d.get('photoConsent',false) == false
+    ? d.get('photoURL',null) == null
+    : d.identity != 'anonimo' && request.auth.token.firebase.sign_in_provider == 'google.com'
+     && googlePhotoURL(d.get('photoURL',null)) && d.photoURL == request.auth.token.get('picture',''));
+  }
+  function publishedProfile(d) { return d.get('photoConsent',false) == true && d.identity != 'anonimo' ? d.photoURL : null; }
+  function validImage(d) {
+   return d.mime in ['image/jpeg','image/webp'] && d.bytes is bytes && d.bytes.size() > 0 && d.bytes.size() <= 100000;
+  }
+  function validSubmission(d) {
+   return d.keys().hasAll(['ownerUid','fullName','category','text','identity','consent','createdAt','status'])
+    && d.keys().hasOnly(['ownerUid','fullName','category','text','identity','consent','createdAt','status','photoConsent','photoURL','hasAttachment'])
+    && d.ownerUid == request.auth.uid
+    && d.fullName is string && d.fullName.size() >= 3 && d.fullName.size() <= 100
+    && (request.auth.token.firebase.sign_in_provider != 'google.com' || d.fullName == request.auth.token.get('name','').replace('\\s+',' ').trim())
+    && d.fullName.matches('[^\\s]+( [^\\s]+)+') && d.fullName == d.fullName.trim()
+    && d.category in ['Padre de familia','Madre de familia','Familiar','Voluntario','Exvoluntario','Efectivo policial','Visitante']
+    && d.text is string && d.text.size() >= 10 && d.text.size() <= 1500 && d.text == d.text.trim()
+    && d.identity in ['completo','nombre','iniciales','anonimo'] && d.consent == true
+    && validProfile(d) && d.get('hasAttachment',false) is bool
+    && (d.get('hasAttachment',false) == false || d.identity != 'anonimo')
+    && d.createdAt == request.time && d.status == 'pending';
+  }
+  function newLimit(d,uid) {
+   let sub = getAfter(submissionPath(d.submissionId)).data;
+   return d.keys().hasAll(['lastAt','submissionId','lastText']) && d.keys().hasOnly(['lastAt','submissionId','lastText'])
+    && d.submissionId is string && d.lastText is string && d.lastAt == request.time
+    && !exists(submissionPath(d.submissionId)) && sub.ownerUid == uid && sub.createdAt == request.time
+    && sub.text == d.lastText && sub.status == 'pending';
+  }
+  match /testimonialLimits/{uid} {
+   allow get: if signedIn() && request.auth.uid == uid;
+   allow create: if signedIn() && request.auth.uid == uid && newLimit(request.resource.data,uid);
+   allow update: if signedIn() && request.auth.uid == uid && newLimit(request.resource.data,uid)
+    && request.time >= resource.data.lastAt + duration.value(24,'h') && request.resource.data.lastText != resource.data.lastText;
+   allow list,delete: if false;
+  }
+  match /testimonialSubmissions/{id} {
+   allow read: if admin();
+   allow create: if signedIn() && request.auth.token.firebase.sign_in_provider in ['anonymous','google.com']
+    && validSubmission(request.resource.data)
+    && (request.resource.data.get('hasAttachment',false) == true ? existsAfter(privateImagePath(id)) : !existsAfter(privateImagePath(id)))
+    && getAfter(throttlePath(request.auth.uid)).data.submissionId == id
+    && getAfter(throttlePath(request.auth.uid)).data.lastAt == request.time;
+   allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt'])
+    && request.resource.data.reviewedAt == request.time
+    && request.resource.data.status in ['approved','rejected','withdrawn']
+    && (request.resource.data.status == 'approved'
+     ? resource.data.ownerUid != request.auth.uid && existsAfter(publicPath(id))
+     : !existsAfter(publicPath(id)));
+   allow delete: if admin() && !existsAfter(publicPath(id)) && !existsAfter(privateImagePath(id)) && !existsAfter(publicImagePath(id));
+  }
+  match /publicTestimonials/{id} {
+   allow get: if true;
+   allow list: if request.query.limit != null && request.query.limit <= 30;
+   allow create,update: if admin()
+    && request.resource.data.keys().hasAll(['displayName','category','text','publishedAt'])
+    && request.resource.data.keys().hasOnly(['displayName','category','text','publishedAt','photoURL','hasAttachment'])
+    && getAfter(submissionPath(id)).data.status == 'approved'
+    && getAfter(submissionPath(id)).data.ownerUid != request.auth.uid
+    && getAfter(submissionPath(id)).data.consent == true
+    && request.resource.data.displayName == displayName(getAfter(submissionPath(id)).data)
+    && request.resource.data.category == getAfter(submissionPath(id)).data.category
+    && request.resource.data.text == getAfter(submissionPath(id)).data.text
+    && request.resource.data.get('photoURL',null) == publishedProfile(getAfter(submissionPath(id)).data)
+    && request.resource.data.get('hasAttachment',false) is bool
+    && (request.resource.data.get('hasAttachment',false) == true
+     ? getAfter(submissionPath(id)).data.get('hasAttachment',false) == true && getAfter(submissionPath(id)).data.identity != 'anonimo' && existsAfter(publicImagePath(id))
+     : !existsAfter(publicImagePath(id)))
+    && request.resource.data.publishedAt == request.time;
+   allow delete: if admin() && (!existsAfter(submissionPath(id)) || getAfter(submissionPath(id)).data.status != 'approved');
+  }
+  match /testimonialImagesPrivate/{id} {
+   allow get: if admin();
+   allow list,update: if false;
+   allow create: if signedIn()
+    && request.resource.data.keys().hasAll(['ownerUid','mime','bytes','consent','createdAt'])
+    && request.resource.data.keys().hasOnly(['ownerUid','mime','bytes','consent','createdAt'])
+    && request.resource.data.ownerUid == request.auth.uid && request.resource.data.consent == true
+    && request.resource.data.createdAt == request.time && validImage(request.resource.data)
+    && getAfter(submissionPath(id)).data.ownerUid == request.auth.uid
+    && getAfter(submissionPath(id)).data.status == 'pending'
+    && getAfter(submissionPath(id)).data.createdAt == request.time
+    && getAfter(submissionPath(id)).data.identity != 'anonimo'
+    && getAfter(submissionPath(id)).data.get('hasAttachment',false) == true;
+   allow delete: if admin() && !existsAfter(submissionPath(id));
+  }
+  match /testimonialImagesPublic/{id} {
+   allow get: if true;
+   allow list: if false;
+   allow create,update: if admin()
+    && request.resource.data.keys().hasAll(['mime','bytes']) && request.resource.data.keys().hasOnly(['mime','bytes'])
+    && validImage(request.resource.data)
+    && getAfter(submissionPath(id)).data.status == 'approved'
+    && getAfter(submissionPath(id)).data.ownerUid != request.auth.uid
+    && getAfter(publicPath(id)).data.get('hasAttachment',false) == true
+    && get(privateImagePath(id)).data.consent == true
+    && request.resource.data.bytes == get(privateImagePath(id)).data.bytes
+    && request.resource.data.mime == get(privateImagePath(id)).data.mime;
+   allow delete: if admin() && (!existsAfter(publicPath(id)) || getAfter(publicPath(id)).data.get('hasAttachment',false) == false);
+  }
+  match /{document=**} { allow read,write: if false; }
+ }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cara",
+    "nombre": "Cara y hocico",
+    "x": 267,
+    "y": 257,
+    "actividad": "Caricias dirigidas, reconocimiento y alimentación únicamente cuando el equipo la autorice y supervise.",
+    "habilidades": "Atención, confianza y coordinación, según las posibilidades y los objetivos individuales del niño."
+  },
+  {
+    "id": "cuello",
+    "nombre": "Cuello y crin",
+    "x": 488,
+    "y": 286,
+    "actividad": "Caricias, abrazos adaptados y exploración de las texturas del pelo, con acompañamiento del equipo.",
+    "habilidades": "Exploración sensorial, expresión y participación en una interacción respetuosa."
+  },
+  {
+    "id": "lomo",
+    "nombre": "Lomo",
+    "x": 836,
+    "y": 348,
+    "actividad": "Actividades montadas adaptadas, autorizadas y supervisadas por el equipo, conforme a la evaluación individual.",
+    "habilidades": "Equilibrio, coordinación y control postural, cuando sean objetivos pertinentes para el participante."
+  },
+  {
+    "id": "grupa",
+    "nombre": "Grupa",
+    "x": 1138,
+    "y": 333,
+    "actividad": "Actividades adaptadas de relajación y cambios posturales solo cuando estén autorizados y guiados por el equipo. No implican acercarse por detrás ni manipular al equino por cuenta propia.",
+    "habilidades": "Participación en la relajación y adaptación a cambios posturales, de acuerdo con la evaluación y las indicaciones profesionales."
+  },
+  {
+    "id": "costado",
+    "nombre": "Costado abdominal",
+    "x": 832,
+    "y": 516,
+    "actividad": "Exploración sensorial acompañada para reconocer la temperatura corporal y observar la respiración de Oso.",
+    "habilidades": "Atención y reconocimiento de sensaciones, respetando la comodidad del niño y del equino."
+  },
+  {
+    "id": "hombro",
+    "nombre": "Espalda y hombro",
+    "x": 590,
+    "y": 464,
+    "actividad": "Caricias dirigidas por encima de las extremidades anteriores y actividades de alcance adaptadas por el equipo.",
+    "habilidades": "Alcance, coordinación y atención durante la actividad propuesta."
+  }
+]

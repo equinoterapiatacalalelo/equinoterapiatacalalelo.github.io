@@ -1,0 +1,42 @@
+[
+ {
+  "id": "oso",
+  "nombre": "Oso",
+  "oficial": "Lelo",
+  "nacimiento": "2011-11-25",
+  "raza": "Criollo",
+  "sexo": "Macho",
+  "pelaje": "Moro",
+  "alzada": "1.50 m",
+  "origen": "Perú",
+  "incorporacion": "Desde los inicios del programa",
+  "personalidad": "El corazón de TACALÁ."
+ },
+ {
+  "id": "lector",
+  "nombre": "Lector",
+  "oficial": "Lector",
+  "nacimiento": "2010-11-01",
+  "raza": "Criollo",
+  "sexo": "Macho",
+  "pelaje": "Moro ordinario",
+  "alzada": "1.65 m",
+  "origen": "Lima, Perú",
+  "incorporacion": "Desde los inicios del programa",
+  "personalidad": "Nuestro querido dormilón."
+ },
+ {
+  "id": "trujillano",
+  "nombre": "Trujillano",
+  "oficial": "Trujillano",
+  "nacimiento": "2016-12-30",
+  "raza": "Criollo",
+  "sexo": "Macho",
+  "pelaje": "Alazán",
+  "alzada": "1.65 m",
+  "origen": "Perú",
+  "incorporacion": "Incorporado en 2026",
+  "foto": "/img/trujillano-20261214.webp",
+  "personalidad": "El fanático de las zanahorias."
+ }
+]

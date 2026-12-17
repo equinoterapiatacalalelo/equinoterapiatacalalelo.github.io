@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import {experiencias,formulario,visible} from '../data/experiencias.js';
+const {grupo,mostrarSeccion=false}=Astro.props;
+const familias=grupo==='familias';
+const titulo=familias?'Historias que dejan huella':'Voces de nuestra comunidad';
+const id=familias?'historias-que-dejan-huella':'voces-del-voluntariado';
+const relatos=experiencias(grupo),url=formulario(grupo);
+---
+{(mostrarSeccion||visible(grupo))&&<section id={id} class="experience-stories section-small" aria-labelledby={`${id}-titulo`}>
+ <div class="stories-heading"><div><p class="eyebrow">{familias?'EXPERIENCIAS DE FAMILIAS':'EXPERIENCIAS DE NUESTRA COMUNIDAD'}</p><h2 id={`${id}-titulo`}>{titulo}</h2></div>{url&&<a class="button" href={url} target="_blank" rel="noopener noreferrer">Comparte tu experiencia<Icon name="external" size={16}/></a>}</div>
+ {relatos.length===0&&<p class="story-empty">Las experiencias de {familias?'familias':'nuestra comunidad'} se incorporarán cuando cuenten con revisión y autorización para publicarse.</p>}
+ {relatos.map(t=><article class="experience-story" data-reveal>
+  {t.fotoAutorizada===true&&t.foto?.startsWith('/img/')&&t.fotoAlt?.trim()&&<img src={t.foto} alt={t.fotoAlt} width="900" height="675" loading="lazy"/>}
+  <div><h3>{t.titulo}</h3>{t.firma&&<p class="story-byline">{t.firma}</p>}<p>{t.resumen}</p><details><summary>Leer experiencia completa<span class="sr-only">: {t.titulo}</span><Icon name="chevron" size={18}/></summary><div>{t.texto.split('\n').filter(Boolean).map(parrafo=><p>{parrafo}</p>)}</div></details></div>
+ </article>)}
+ {url&&<p class="fineprint">Las experiencias recibidas requieren revisión y autorización antes de publicarse.</p>}
+</section>}

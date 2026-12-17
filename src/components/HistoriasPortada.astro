@@ -1,0 +1,20 @@
+---
+import styles from '../styles/testimonios.css?url';
+const {pagina}=Astro.props;
+---
+<link rel="stylesheet" href={styles}/>
+<div class="page-heading page-historias histories-hero" data-stories-hero>
+ <div class="container"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Historias</span></nav>
+ <div class="histories-hero-grid"><div><p class="eyebrow">{pagina.tag}</p><h1>{pagina.title}</h1><p class="lead">{pagina.intro}</p></div>
+ <figure class="histories-film" aria-label="Familias, participantes y voluntarios saludan en TACALÁ"><video muted playsinline loop preload="none" poster="/img/historias-portada.webp" aria-hidden="true" tabindex="-1"><source src="/videos/historias-portada.mp4" type="video/mp4"/></video><button type="button" data-film-toggle aria-label="Reproducir vídeo de portada">Reproducir vídeo</button></figure></div></div>
+</div>
+<script>
+const root=document.querySelector('[data-stories-hero]');
+if(root){const video=root.querySelector('video'),button=root.querySelector('[data-film-toggle]'),motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=false,paused=false;
+const restricted=()=>motion.matches||document.documentElement.dataset.calm==='true';
+const sync=()=>{if(!visible||document.hidden||restricted()||paused)video.pause();else video.play().catch(()=>{});};
+video.addEventListener('play',()=>{button.textContent='Pausar vídeo';button.setAttribute('aria-label','Pausar vídeo de portada');});video.addEventListener('pause',()=>{button.textContent='Reproducir vídeo';button.setAttribute('aria-label','Reproducir vídeo de portada');});
+button.addEventListener('click',()=>{paused=!video.paused;if(!paused){video.play().catch(()=>{});}else video.pause();});
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.25}).observe(root);
+motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-calm']});}
+</script>

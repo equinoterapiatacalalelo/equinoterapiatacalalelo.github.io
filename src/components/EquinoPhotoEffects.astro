@@ -1,0 +1,22 @@
+---
+const marks = [0,1,2,3,4,5];
+---
+<div class="equine-photo-effects" aria-hidden="true"></div>
+{['oso','lector','trujillano'].map(horse=><template data-equine-effects={horse}>
+ {marks.map(i=><svg class={`equine-photo-mark mark-${i}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false" style={`--delay:${i*.1}s;--tilt:${i%2?8:-8}deg`}>
+  {horse==='lector'?<text x="2" y="27" fill="currentColor" font-size="20" font-family="sans-serif" font-weight="600">Zzz</text>:horse==='trujillano'?<><path d="M25 12C13 9 10 22 7 34c12-4 24-9 22-17Z" fill="#ed8c31" stroke="#bd5d1b" stroke-width="1.3"/><path d="m25 13 2-9m0 10 8-8m-9 7 9 1" fill="none" stroke="#5b995d" stroke-width="3" stroke-linecap="round"/><path d="m15 20 4 3m-8 3 3 2" stroke="#bd5d1b" stroke-width="1.4"/></>:<path d="M20 33 7 21C-3 10 12 1 20 11 28 1 43 10 33 21Z" fill={i%2?'#ffd52b':'#267ac7'} stroke={i%2?'#b58c15':'#0755a5'} stroke-width="1.3"/>}
+ </svg>)}
+</template>)}
+<style is:global>
+ .equine-photo-stage{position:relative;padding-inline:28px}
+ .equine-photo-effects{position:absolute;inset:0 auto 0 50%;width:min(100%,calc(min(60vh,650px)*var(--portrait-ratio,.75) + 56px));transform:translateX(-50%);pointer-events:none;overflow:hidden}
+ #photo-dialog:fullscreen .equine-photo-effects{width:min(100%,calc(75vh*var(--portrait-ratio,.75) + 56px))}
+ .equine-photo-mark{position:absolute;width:26px;height:26px;opacity:0;color:var(--blue);animation:equine-photo-float 2.5s ease-in-out var(--delay) both}
+ .equine-photo-mark:nth-child(odd){left:0}
+ .equine-photo-mark:nth-child(even){right:0}
+ .mark-0,.mark-1{top:24%}.mark-2,.mark-3{top:51%}.mark-4,.mark-5{top:79%}
+ html[data-theme=dark] .equine-photo-mark{color:#bad7fa}
+ @keyframes equine-photo-float{0%{opacity:0;transform:translateY(12px) rotate(var(--tilt))}20%,65%{opacity:.85}100%{opacity:0;transform:translateY(-22px) rotate(0)}}
+ @media(prefers-reduced-motion:reduce){.equine-photo-effects{display:none}.equine-photo-mark{animation:none}}
+ html[data-calm=true] .equine-photo-effects{display:none}
+</style>

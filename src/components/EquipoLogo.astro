@@ -1,0 +1,18 @@
+---
+const {class: className = '', alt = 'Equinoterapia, Equipo multidisciplinario'} = Astro.props;
+const source = '/icons/equipo-multidisciplinario.png?v=3';
+---
+<span class:list={['team-logo', className]}>
+ <span class="team-logo-interior" aria-hidden="true"></span>
+ <img src={source} width="934" height="841" alt={alt} loading="lazy"/>
+ <span class="team-logo-letters" aria-hidden="true"></span>
+</span>
+<style>
+ .team-logo{display:block;position:relative;aspect-ratio:934/841;line-height:0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+ .team-logo img{position:relative;display:block;width:100%;height:auto;border:0;border-radius:0;background:none}
+ .team-logo-interior{position:absolute;inset:0;background:url('/icons/equipo-simbolo-interior.svg') center/100% 100% no-repeat;pointer-events:none}
+ .team-logo-letters{display:none;position:absolute;inset:0;background:#fff;mask:url('/icons/equipo-multidisciplinario.png?v=3') center/100% 100% no-repeat;clip-path:inset(76.1% 0 0)}
+ /* The clear gap at row 640 separates the unchanged symbol from the lettering. */
+ :global(html[data-theme=dark]) .team-logo img{clip-path:inset(0 0 23.9%)}
+ :global(html[data-theme=dark]) .team-logo-letters{display:block}
+</style>

@@ -1,0 +1,18 @@
+---
+import OsoIllustration from './OsoIllustration.astro';
+import zones from '../data/oso-zonas.json';
+const initial=zones[0];
+const vista={x:160,y:0,width:1216,height:1024};
+---
+<section class="oso-section oso-sessions" id="explora-oso" aria-labelledby="oso-title">
+ <div class="section-heading"><div><p class="eyebrow">UN ENCUENTRO CON OSO</p><h2 id="oso-title">Cada niño participa<br/>a su propio ritmo.</h2></div><p>Selecciona uno de los seis puntos para conocer ejemplos de actividades acompañadas y habilidades que pueden trabajarse.</p></div>
+ <div class="oso-experience" data-oso>
+ <div class="oso-canvas"><div class="horse-stage" style={`aspect-ratio:${vista.width}/${vista.height}`}><OsoIllustration vista={vista}/>
+ {zones.map((z,i)=><button class="horse-point" type="button" style={`--x:${(z.x-vista.x)*100/vista.width}%;--y:${(z.y-vista.y)*100/vista.height}%`} data-zone={z.id} aria-controls="oso-information" aria-label={z.nombre} aria-pressed={i===0?'true':'false'}><span aria-hidden="true">{i+1}</span></button>)}
+ </div><p class="oso-photo-caption">OSO · LELO <span>Representación educativa · modelo de referencia</span></p></div>
+ <div class="oso-information" id="oso-information"><p class="eyebrow">INTERACCIÓN ACOMPAÑADA</p>
+ <div class="oso-description" role="status" aria-live="polite" aria-atomic="true"><h3 data-oso-name>{initial.nombre}</h3><h4>Actividad</h4><p data-oso-activity>{initial.actividad}</p><h4>Habilidades que pueden trabajarse</h4><p data-oso-skills>{initial.habilidades}</p></div>
+ <p class="oso-stroke-hint">Recorre la imagen con el cursor o desliza suavemente un dedo para ver el efecto de caricia. También puedes recorrer los puntos con Tab y las flechas, y seleccionarlos con Enter o Espacio.</p>
+ <aside class="oso-supervision"><strong>Siempre con autorización y supervisión.</strong><p>Las actividades reales requieren adaptación individual y acompañamiento del equipo. Esta experiencia no es una guía para manipular caballos sin supervisión. El contacto con una zona no garantiza efectos terapéuticos ni resultados.</p></aside>
+ </div></div>
+</section>

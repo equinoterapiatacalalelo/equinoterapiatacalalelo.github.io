@@ -1,0 +1,25 @@
+{
+  "googleMaps": "https://maps.app.goo.gl/Xgmjbgm2EVGKGHNo6",
+  "consultas": [
+    {
+      "titulo": "Inscripciones",
+      "icono": "check",
+      "mensaje": "Hola, quisiera orientación sobre las inscripciones de participantes en Equinoterapia TACALÁ."
+    },
+    {
+      "titulo": "Voluntariado",
+      "icono": "handshake",
+      "mensaje": "Hola, quisiera información sobre el voluntariado del Equipo Multidisciplinario de Equinoterapia TACALÁ."
+    },
+    {
+      "titulo": "Colaboraciones",
+      "icono": "heart",
+      "mensaje": "Hola, quisiera orientación sobre cómo colaborar con Equinoterapia TACALÁ mediante sus canales institucionales."
+    },
+    {
+      "titulo": "Consultas generales",
+      "icono": "chat",
+      "mensaje": "Hola, quisiera realizar una consulta general sobre el Programa de Equinoterapia TACALÁ."
+    }
+  ]
+}

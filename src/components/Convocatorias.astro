@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+const {editorial=false}=Astro.props;
+import convocatorias from '../data/convocatorias-publicas.js';
+---
+<div class:list={['announcements',{'home-announcements':editorial}]}>
+ {convocatorias.map(c => <article id={c.id} class="announcement">
+ <div>{editorial&&<span class="announcement-icon"><Icon name={c.id==='participantes'?'heart-pulse':'handshake'} size={26}/></span>}<span class:list={['status',{open:c.estado==='abierta' && !!c.enlace}]}>{c.estado==='abierta' && c.enlace ? 'Convocatoria abierta' : 'Convocatoria cerrada'}</span><h3>{c.titulo}</h3><p>{c.descripcion}</p>{c.inicio && <p>Inicio: {c.inicio}</p>}{c.fin && <p>Cierre: {c.fin}</p>}</div>
+ <a class="text-link" href={c.estado==='abierta' && c.enlace ? c.enlace : c.id==='participantes'?'/inscripciones/':'/equipo/#voluntariado'}>{c.estado==='abierta' && c.enlace?'Ver convocatoria':c.id==='participantes'?'Consultar requisitos':'Conocer el voluntariado'}</a>
+ </article>)}
+</div>

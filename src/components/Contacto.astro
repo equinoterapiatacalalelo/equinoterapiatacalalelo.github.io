@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import enlaces from '../data/enlaces.json';
+import contacto from '../data/contacto.json';
+const mensajeWhatsApp=(mensaje)=>{const url=new URL(enlaces.whatsapp);url.searchParams.set('text',mensaje);return url.href;};
+const redes=[['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok']].filter(([key])=>enlaces[key]);
+const mapsValido=(enlace)=>{if(!enlace)return null;try{const url=new URL(enlace);return url.protocol==='https:'&&!url.username&&!url.password&&['www.google.com','google.com','maps.google.com','maps.app.goo.gl','goo.gl'].includes(url.hostname)?url.href:null;}catch{return null;}};
+const ubicacion=mapsValido(contacto.googleMaps);
+---
+<div class="contact-page">
+ <div class="contact-channels">
+  <section class="contact-whatsapp" aria-labelledby="contact-whatsapp-title"><div class="contact-channel-heading"><span class="contact-icon"><Icon name="chat" size={26}/></span><h2 id="contact-whatsapp-title">WhatsApp oficial.</h2></div><a class="contact-number" href={enlaces.whatsapp} target="_blank" rel="noopener noreferrer">989 423 731<Icon name="external" size={20}/></a><p>Elige el motivo de tu consulta para abrir WhatsApp con un mensaje preparado.</p><div class="contact-topics">{contacto.consultas.map(c=><a href={mensajeWhatsApp(c.mensaje)} target="_blank" rel="noopener noreferrer"><Icon name={c.icono} size={21}/><span>{c.titulo}</span><Icon name="external" size={15}/></a>)}</div></section>
+  <div class="contact-secondary">
+   <section class="contact-email" aria-labelledby="contact-email-title"><div class="contact-channel-heading"><span class="contact-icon"><Icon name="mail" size={24}/></span><h2 id="contact-email-title">Correo institucional.</h2></div><a class="contact-email-address" href={`mailto:${enlaces.correo}`}>{enlaces.correo}</a></section>
+   <section class="contact-location" aria-labelledby="contact-location-title"><div class="contact-channel-heading"><span class="contact-icon"><Icon name="pin" size={24}/></span><h2 id="contact-location-title">Visítanos en Chorrillos.</h2></div><p>Unidad de Policía Montada TACALÁ<br/>Policía Nacional del Perú<br/>Chorrillos, Lima, Perú.</p><div class="contact-map-space"><Icon name="pin" size={24}/><span>Google Maps<small>{ubicacion?'Consulta la ubicación en el enlace oficial.':'El enlace exacto de ubicación estará disponible próximamente.'}</small></span></div><div class="contact-location-actions">{ubicacion?<a class="button" href={ubicacion} target="_blank" rel="noopener noreferrer">Cómo llegar<Icon name="external" size={16}/></a>:<button class="button" type="button" disabled aria-describedby="contact-location-note">Cómo llegar<Icon name="external" size={16}/></button>}<p id="contact-location-note">Coordina tu visita por los canales institucionales.</p></div></section>
+  </div>
+ </div>
+ <section class="contact-networks" aria-labelledby="contact-networks-title"><div><p class="eyebrow">REDES OFICIALES</p><h2 id="contact-networks-title">Mantente cerca de TACALÁ.</h2></div><div class="contact-network-links">{redes.map(([key,label])=><a href={enlaces[key]} target="_blank" rel="noopener noreferrer"><span class="contact-social-icon"><img src={`/icons/${key}.svg`} width="22" height="22" alt=""/></span><span>{label}</span><Icon name="external" size={15}/></a>)}</div></section>
+ <aside class="contact-collaboration"><span class="contact-icon"><Icon name="handshake" size={25}/></span><div><h2>Colaboraciones con transparencia.</h2><p>Las colaboraciones se coordinan presencialmente y por canales institucionales. Comunícate con el programa para recibir orientación.</p></div></aside>
+</div>
+<style is:global>
+.page-heading.page-contacto{padding-bottom:26px}
+.page-heading.page-contacto h1{font-size:clamp(2.6rem,4vw,3.6rem);line-height:1.1}
+.page-heading.page-contacto .lead{max-width:70ch;font-size:1rem;margin-top:20px}
+.page-content:has(>.contact-page){padding-top:30px;padding-bottom:42px}
+.contact-page{--contact-accent:var(--blue);--contact-paper:#f1f6fb}
+html[data-theme=dark] .contact-page{--contact-accent:#bad7fa;--contact-paper:#102138}
+.contact-channels{display:grid;grid-template-columns:1.08fr 1fr;gap:34px;align-items:start}
+.contact-page h2{font-size:clamp(1.55rem,2.3vw,2rem);line-height:1.2}
+.contact-channel-heading{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.contact-icon{display:inline-grid;place-items:center;flex-shrink:0;width:43px;height:43px;color:var(--contact-accent);border:1px solid var(--line);border-radius:50%}
+.contact-whatsapp{padding:28px;background:var(--navy);color:#e2ecf8;border-top:3px solid var(--gold)}
+.contact-whatsapp h2{color:#fff}
+.contact-whatsapp .contact-icon{color:var(--gold);border-color:#607899}
+.contact-number{display:flex;align-items:center;gap:18px;width:fit-content;font-size:clamp(2rem,3.3vw,2.7rem);font-weight:600;letter-spacing:.015em;line-height:1.2;color:#fff}
+.contact-number:hover{text-decoration:none;color:var(--gold)}
+.contact-whatsapp>p{font-size:.9rem;line-height:1.65;margin:16px 0 22px;max-width:44ch}
+.contact-topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact-topics a{display:grid;grid-template-columns:22px 1fr 15px;gap:10px;align-items:center;min-height:70px;padding:12px;color:#e7effa;border:1px solid #647c9c;border-radius:3px;font-size:.85rem;line-height:1.4;transition:background .2s,border-color .2s}
+.contact-topics a>svg:first-child{color:var(--gold)}
+.contact-topics a:hover{background:#ffffff0d;border-color:var(--gold);text-decoration:none}
+.contact-secondary{display:grid;gap:26px}
+.contact-email{padding:0 0 24px;border-bottom:1px solid var(--line)}
+.contact-email-address{display:block;color:var(--contact-accent);font-size:clamp(.95rem,1.5vw,1.1rem);overflow-wrap:anywhere}
+.contact-email-address:hover{text-decoration:underline}
+.contact-location>p{font-size:.93rem;line-height:1.7}
+.contact-map-space{display:flex;align-items:center;gap:13px;padding:16px 18px;margin:18px 0;background:var(--contact-paper);border:1px dashed var(--line);border-radius:3px;color:var(--contact-accent)}
+.contact-map-space>span{font-size:.88rem;font-weight:600}.contact-map-space small{display:block;font-size:.78rem;line-height:1.5;color:var(--muted);font-weight:400;margin-top:3px}
+.contact-location-actions{display:flex;align-items:center;gap:18px}
+.contact-location-actions .button{min-width:135px;font-size:.83rem;white-space:nowrap}
+.contact-location-actions .button:disabled{background:var(--contact-paper);color:var(--muted);border:1px dashed var(--line);opacity:1;box-shadow:none;transform:none;cursor:not-allowed}
+.contact-location-actions p{font-size:.8rem;line-height:1.6;color:var(--muted);max-width:28ch}
+.contact-networks{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;margin-top:36px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact-networks .eyebrow{color:var(--contact-accent)}
+.contact-network-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.contact-network-links>a{display:grid;grid-template-columns:30px 1fr 15px;gap:9px;align-items:center;padding:14px 8px;color:var(--contact-accent);font-size:.86rem;border-bottom:2px solid var(--line);transition:border-color .2s}
+.contact-network-links>a:hover{border-color:var(--gold);text-decoration:none}
+.contact-social-icon{display:grid;place-items:center;width:30px;height:30px;background:#fff;border-radius:4px}
+.contact-social-icon img{display:block;width:22px;height:22px}
+.contact-collaboration{display:grid;grid-template-columns:43px 1fr;gap:16px;margin-top:28px;padding-left:20px;border-left:2px solid var(--gold)}
+.contact-collaboration h2{font-size:1.25rem;margin-bottom:10px}
+.contact-collaboration p{font-size:.92rem;line-height:1.7;color:var(--muted);max-width:85ch}
+@media(max-width:1050px){.contact-channels{gap:26px}.contact-whatsapp{padding:24px}.contact-topics{grid-template-columns:1fr}.contact-topics a{min-height:58px}.contact-networks{grid-template-columns:1fr;gap:16px}.contact-network-links{max-width:700px}}
+@media(max-width:700px){.page-heading.page-contacto h1{font-size:2.6rem}.page-heading.page-contacto{padding-bottom:20px}.page-content:has(>.contact-page){padding-top:24px;padding-bottom:32px}.contact-channels{grid-template-columns:1fr;gap:28px}.contact-page h2{font-size:1.6rem}.contact-whatsapp{padding:24px 20px}.contact-topics{grid-template-columns:1fr 1fr;gap:9px}.contact-topics a{grid-template-columns:20px 1fr;padding:12px 10px;font-size:.82rem;min-height:70px}.contact-topics a>svg:last-child{display:none}.contact-secondary{gap:22px}.contact-location-actions{gap:14px}.contact-map-space{padding:14px}.contact-networks{margin-top:28px;padding:24px 0}.contact-network-links{grid-template-columns:1fr;gap:8px;max-width:none}.contact-network-links>a{grid-template-columns:30px 1fr 16px;padding:10px 0;font-size:.92rem}.contact-collaboration{padding-left:14px;gap:12px}.contact-collaboration h2{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.contact-page a{transition:none}}
+</style>

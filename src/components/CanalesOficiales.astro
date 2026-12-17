@@ -1,0 +1,12 @@
+---
+import enlaces from '../data/enlaces.json';
+import Icon from './Icon.astro';
+const { compact=false }=Astro.props;
+const canales=[['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok'],['whatsapp','WhatsApp'],['correo','Correo institucional']];
+---
+{canales.filter(([key])=>enlaces[key]&&(!compact||key!=='correo')).map(([key,label])=><a class:list={['official-channel',{'footer-social':!compact}]} href={key==='correo'?`mailto:${enlaces.correo}`:enlaces[key]} target={key==='correo'?undefined:'_blank'} rel={key==='correo'?undefined:'noopener noreferrer'} aria-label={compact?label:undefined} title={compact?label:undefined}><span class="channel-icon" aria-hidden="true">{key==='correo'?<Icon name="mail" size={18}/>:<img src={`/icons/${key}.svg`} width="20" height="20" alt=""/>}</span>{!compact&&label}</a>)}
+<style>
+.official-channel{display:inline-flex;align-items:center;gap:10px;min-height:36px}
+.channel-icon{display:inline-grid;place-items:center;flex-shrink:0;width:22px;height:22px;padding:2px;border-radius:3px;background:#fff;color:#08234c}
+.channel-icon img{display:block;width:18px;height:18px;object-fit:contain;filter:none}
+</style>

@@ -1,0 +1,29 @@
+---
+import {experiencias} from '../data/experiencias.js';
+import testimonialStyles from '../styles/testimonios.css?url';
+const groups=[{key:'familias',id:'historias-que-dejan-huella',eyebrow:'EXPERIENCIAS DE FAMILIAS',title:'Historias que dejan huella'},{key:'voluntariado',id:'voces-del-voluntariado',eyebrow:'EXPERIENCIAS DE NUESTRA COMUNIDAD',title:'Voces de nuestra comunidad'}];
+---
+<link rel="stylesheet" href={testimonialStyles}/>
+<div class="testimonials-public" data-public-testimonials>
+ {import.meta.env.DEV&&import.meta.env.PUBLIC_FIREBASE_EMULATORS==='true'&&<p class="testimony-demo-note">Demostración local · datos ficticios · Firebase emulado. Ningún ejemplo se publica en Firebase real.</p>}
+ <div class="testimonial-callout" aria-labelledby="story-invitation-title"><div><p class="testimonial-callout-eyebrow">COMPARTE TU EXPERIENCIA</p><h2 id="story-invitation-title">Tu experiencia puede dejar huella</h2><p>Las experiencias se publican únicamente con consentimiento y aprobación.</p></div><a class="button gold" href="/testimonios/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m14 5 5 5"/></svg>Comparte tu testimonio</a></div>
+ {groups.map(group=><section class="experience-stories section-small testimony-editorial" id={group.id} aria-labelledby={`${group.id}-titulo`}>
+  <div class="stories-heading"><div><p class="eyebrow">{group.eyebrow}</p><h2 id={`${group.id}-titulo`}>{group.title}</h2></div></div>
+  <div class="testimony-carousel" data-carousel-group={group.key} role="region" aria-roledescription="carrusel" aria-label={group.title}>
+   <div class="testimony-controls" data-carousel-controls hidden>
+    <button type="button" class="testimony-rotation" data-rotation>Pausar reproducción</button>
+    <span class="testimony-count" data-position></span>
+    <div class="testimony-arrows"><button type="button" data-previous aria-label={`Testimonio anterior de ${group.title}`}>←</button><button type="button" data-next aria-label={`Testimonio siguiente de ${group.title}`}>→</button></div>
+   </div>
+   <div class="testimony-viewport" tabindex="0" aria-label="Testimonios. Usa las flechas del teclado o desliza horizontalmente." data-viewport><div class="testimony-track" data-track></div></div>
+   <p class="story-empty" data-empty>Las experiencias de {group.key==='familias'?'familias':'nuestra comunidad'} se incorporarán cuando cuenten con revisión y autorización para publicarse.</p>
+   <div class="testimony-pagination"><div class="testimony-dots" data-indicators aria-label="Elegir testimonio"></div><button type="button" data-load-more hidden>Ver más testimonios</button></div>
+   <p class="testimonial-status" data-carousel-status role="status">Cargando testimonios aprobados…</p>
+   <p class="sr-only" data-announcement aria-live="polite" aria-atomic="true"></p>
+  </div>
+  {experiencias(group.key).map(t=><article class="experience-story"><div><h3>{t.titulo}</h3>{t.firma&&<p class="story-byline">{t.firma}</p>}<p>{t.resumen}</p><details><summary>Leer experiencia completa</summary>{t.texto.split('\n').filter(Boolean).map(parrafo=><p>{parrafo}</p>)}</details></div></article>)}
+ </section>)}
+ <dialog class="testimony-lightbox" data-testimony-lightbox aria-labelledby="testimony-photo-title"><div class="testimony-lightbox-header"><h2 id="testimony-photo-title">Fotografía autorizada</h2><button type="button" data-close-photo aria-label="Cerrar fotografía">Cerrar ×</button></div><img alt="Fotografía autorizada del testimonio"/></dialog>
+ <noscript>Activa JavaScript para consultar los testimonios aprobados.</noscript>
+</div>
+<script>import '../scripts/testimonios-publicos.js';</script>

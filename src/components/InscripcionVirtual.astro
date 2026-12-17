@@ -1,0 +1,24 @@
+---
+import convocatorias from '../data/convocatorias-publicas.js';
+import Icon from './Icon.astro';
+const convocatoria=convocatorias.find(c=>c.id==='participantes');
+const enlaceGoogleForms=convocatoria?.enlace;
+const abierta=convocatoria?.estado==='abierta'&&!!enlaceGoogleForms;
+---
+<section class="virtual-registration" aria-labelledby="virtual-registration-title">
+ <div class="registration-copy"><p class="eyebrow">{abierta?'CONVOCATORIA ABIERTA':'CONVOCATORIA CERRADA'}</p><h2 id="virtual-registration-title">Inscripción virtual.</h2><p id="virtual-registration-state">{abierta?'Completa tu inscripción mediante el formulario oficial de Google Forms.':'Las inscripciones se encuentran cerradas hasta nuevo aviso. Las próximas convocatorias serán anunciadas mediante nuestros canales oficiales'}</p></div>
+ <div class="registration-action">{abierta?<><a class="button gold" href={enlaceGoogleForms} target="_blank" rel="noopener noreferrer">Inscripción virtual<Icon name="external" size={17}/></a><span>Google Forms · Se abre en una nueva pestaña.</span></>:<button class="button" type="button" disabled aria-describedby="virtual-registration-state">Inscripción virtual<Icon name="external" size={17}/></button>}</div>
+</section>
+<style>
+ .virtual-registration{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:28px 32px;margin:0 0 38px;background:linear-gradient(125deg,#08234c,#143561);color:#e7effa;border-top:3px solid #ffd52b}
+ .registration-copy .eyebrow{color:#ffd52b;margin-bottom:10px}
+ .registration-copy h2{font-size:clamp(1.8rem,2.8vw,2.4rem);color:#fff;margin-bottom:14px;line-height:1.2}
+ .registration-copy>p:last-child{max-width:70ch;font-size:.95rem;line-height:1.7}
+ .registration-action{display:grid;gap:9px;justify-items:center}
+ .registration-action .button{white-space:nowrap}
+ .registration-action .button:disabled{background:#20334f;color:#bdcbdc;border:1px dashed #8193ab;opacity:1;box-shadow:none;cursor:not-allowed;transform:none}
+ .registration-action>span{font-size:.72rem;color:#d4e1f1;text-align:center;max-width:28ch}
+ :global(html[data-theme=dark]) .virtual-registration{background:linear-gradient(125deg,#102138,#16304d)}
+ @media(max-width:900px){.virtual-registration{grid-template-columns:1fr;gap:22px}.registration-action{justify-items:start}.registration-action>span{text-align:left}}
+ @media(max-width:600px){.virtual-registration{padding:24px 20px;margin-bottom:30px}.registration-action,.registration-action .button{width:100%}.registration-action{justify-items:stretch}.registration-action>span{max-width:none;text-align:center}}
+</style>

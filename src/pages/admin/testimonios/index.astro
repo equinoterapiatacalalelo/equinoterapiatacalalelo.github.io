@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import '../../../styles/testimonios.css';
+---
+<Layout title="Moderación de testimonios" path="/admin/testimonios/" noindex>
+ <div class="container"><section class="testimonials-app" data-testimonial-admin aria-labelledby="moderation-title">
+  <p class="eyebrow">ACCESO INSTITUCIONAL</p><h1 id="moderation-title">Moderación de testimonios</h1>
+  <p class="testimonial-intro">Acceso exclusivo con la cuenta Google institucional verificada. Los datos de revisión son privados.</p>
+  <div class="testimonial-actions"><button type="button" class="primary" data-admin-login>Acceder con Google institucional</button><button type="button" data-admin-logout hidden>Cerrar sesión</button></div>
+  <p class="testimonial-status" role="status" data-admin-status></p>
+  <div class="testimonial-card testimonial-moderation" data-admin-content hidden>
+   <label>Estado <select data-status-filter><option value="pending">Pendientes</option><option value="approved">Publicados</option><option value="rejected">Rechazados</option><option value="withdrawn">Retirados</option></select></label>
+   <button type="button" data-admin-refresh>Actualizar lista</button>
+   <p class="fineprint">Verifica el consentimiento y que el relato no exponga datos sensibles ni información identificable de menores antes de aprobar. El relato se publica íntegro con la identificación elegida.</p>
+   <div data-admin-list></div><button type="button" data-admin-more hidden>Ver más</button>
+  </div>
+  <noscript>Activa JavaScript para acceder a la moderación.</noscript>
+ </section></div>
+</Layout>
+<script>import '../../../scripts/testimonios-admin.js';</script>

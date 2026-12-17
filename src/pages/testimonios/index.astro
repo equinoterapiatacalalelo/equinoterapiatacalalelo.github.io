@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CATEGORIES, IDENTITIES } from '../../lib/testimonios.js';
+import '../../styles/testimonios.css';
+---
+<Layout title="Comparte tu testimonio" path="/testimonios/">
+ <div class="container"><section class="testimonials-app" aria-labelledby="testimony-title" data-testimonial-form>
+  <a href="/historias/" class="text-link">Volver a Historias</a><p class="eyebrow">VOCES DE NUESTRA COMUNIDAD</p>
+  <h1 id="testimony-title">Tu experiencia puede dejar huella.</h1>
+  <p class="testimonial-intro">Comparte una experiencia real con TACALÁ. Cada testimonio será revisado antes de publicarse. No incluyas información médica, datos de menores ni datos de contacto en tu relato.</p>
+  <div class="testimonial-card">
+   <div class="testimonial-actions"><button type="button" data-guest>Continuar como invitado</button><button type="button" data-google>Identificarme con Google</button><button type="button" data-signout hidden>Cerrar sesión</button></div>
+   <p class="testimonial-status" data-auth-status role="status">Elige cómo continuar. Google es opcional; tu correo no se publicará.</p>
+   <form hidden>
+    <div class="testimonial-fields">
+     <label class="wide">Nombres y apellidos<input name="fullName" autocomplete="name" minlength="3" maxlength="100" required/><small>Este dato se utiliza para la revisión. Tú eliges cómo identificarte públicamente.</small></label>
+     <label>Tu vínculo con TACALÁ<select name="category" required><option value="">Selecciona una categoría</option>{CATEGORIES.map(category=><option>{category}</option>)}</select></label>
+     <label>Identificación pública<select name="identity" required>{Object.entries(IDENTITIES).map(([value,label])=><option value={value}>{label}</option>)}</select></label>
+     <p class="wide testimonial-preview" data-name-preview>Así aparecerás: —</p>
+     <div class="wide testimony-photo-option" data-google-photo hidden>
+      <label class="consent"><input type="checkbox" name="photoConsent"/><span>Autorizo expresamente la publicación de mi fotografía de perfil de Google junto a mi testimonio.</span></label>
+      <div class="testimony-profile-preview" data-google-preview></div><small>Vista previa de tu perfil. La fotografía solo se publicará si marcas la autorización.</small>
+     </div>
+     <div class="wide testimony-attachment">
+      <label>Adjuntar una fotografía (opcional)<input type="file" name="attachment" accept="image/jpeg,image/png,image/webp" aria-describedby="attachment-help"/></label>
+      <small id="attachment-help">Una imagen, comprimida a WebP o JPEG de hasta 100 KB. Puedes enviar tu testimonio sin fotografía. Las fotografías no se publican con identificación anónima.</small>
+      <div data-attachment-preview hidden><img alt="Vista previa de la fotografía adjunta" width="320" height="220"/><button type="button" data-remove-attachment>Retirar fotografía</button></div>
+      <label class="consent" data-attachment-consent hidden><input type="checkbox" name="attachmentConsent"/><span>Autorizo expresamente la publicación de esta fotografía y confirmo que cuento con autorización de las personas que aparecen en ella.</span></label>
+      <p class="testimonial-status" data-attachment-status role="status"></p>
+     </div>
+     <label class="wide">Tu testimonio<textarea name="text" minlength="10" maxlength="1500" required aria-describedby="testimony-help testimony-count"></textarea><span class="testimonial-counter"><small id="testimony-help">Entre 10 y 1500 caracteres.</small><small id="testimony-count" data-count>0 / 1500</small></span></label>
+     <label class="wide consent"><input type="checkbox" name="consent" required/><span>Autorizo la publicación de mi testimonio, previa revisión, con la identificación pública que he seleccionado.</span></label>
+    </div>
+    <div class="testimonial-trap" aria-hidden="true"><label>Sitio web<input name="website" tabindex="-1" autocomplete="off"/></label></div>
+    <div class="testimonial-actions"><button type="submit" class="primary">Enviar para revisión</button></div>
+    <p class="testimonial-status" role="status" data-submit-status></p>
+    <p class="fineprint">Puedes enviar un testimonio cada 24 horas. Los envíos consecutivos con el mismo texto se rechazan. Tu nombre completo y la identificación de acceso quedan restringidos a la moderación.</p>
+   </form>
+   <div class="testimonial-success" role="status" data-success hidden><h2>Gracias por compartir tu experiencia.</h2><p>Tu testimonio fue enviado y está pendiente de aprobación. Su envío no implica su publicación automática.</p><a class="text-link" href="/historias/">Volver a Historias</a></div>
+   <noscript>Activa JavaScript para enviar tu testimonio.</noscript>
+  </div>
+ </section></div>
+</Layout>
+<script>import '../../scripts/testimonio-form.js';</script>
