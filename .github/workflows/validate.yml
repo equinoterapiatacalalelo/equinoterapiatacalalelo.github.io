@@ -1,0 +1,23 @@
+name: Validate TACALÁ WEB
+on:
+  push:
+    branches: [voluntariado-2027]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.4.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          PUBLIC_FIREBASE_EMULATORS: 'false'
+      - run: npm run test:carousel
+      - run: test -s dist/img/2F43A098-A22E-4B84-9A06-12223E20CA98.png
