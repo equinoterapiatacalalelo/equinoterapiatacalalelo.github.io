@@ -2,12 +2,12 @@
 import EquipoDisciplinas from './EquipoDisciplinas.astro';
 import Icon from './Icon.astro';
 import voluntariado from '../data/voluntariado.json';
-import convocatorias from '../data/convocatorias.json';
+import convocatorias from '../data/convocatorias-publicas.js';
 import enlaces from '../data/enlaces.json';
 import '../styles/equipo.css';
 const convocatoria=convocatorias.find(c=>c.id==='voluntarios');
-const postulacion=convocatoria?.enlace||enlaces.postulacion;
-const abierta=convocatoria?.estado==='abierta'&&!!postulacion;
+const postulacion=enlaces.postulacion;
+const abierta=convocatoria?.estado==='abierta';
 ---
 <div class="team-page">
  <section id="conoce-equipo" class="team-intro" aria-labelledby="team-intro-title">
@@ -26,8 +26,8 @@ const abierta=convocatoria?.estado==='abierta'&&!!postulacion;
   <div class="team-section-heading"><p class="eyebrow">SÉ PARTE DEL EQUIPO</p><h2 id="team-requirements-title">Requisitos del voluntariado.</h2></div>
   <div class="team-requirements-layout">
    <div id="requisitos"><ol class="team-requirements">{voluntariado.requisitos.map((r,i)=><li><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><p>{r}</p></li>)}</ol>{voluntariado.codigoHonor&&<div id="codigo-honor"><a class="text-link" href={voluntariado.codigoHonor}>Consultar el Código de Honor</a></div>}</div>
-   <aside class="team-call" aria-labelledby="team-call-title"><span class:list={['status',{open:abierta}]}>{abierta?'Convocatoria abierta':'Convocatoria cerrada'}</span><h3 id="team-call-title">Cómo participar.</h3><p id="team-call-state">{abierta?'La postulación está disponible mediante el enlace oficial.':'La postulación se habilitará cuando se abra una convocatoria y esté disponible el enlace oficial.'}</p>{convocatoria?.inicio&&<p>Inicio: {convocatoria.inicio}</p>}{convocatoria?.fin&&<p>Cierre: {convocatoria.fin}</p>}<a class="text-link" href={enlaces.whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp<Icon name="external" size={16}/></a></aside>
+   <aside class="team-call" aria-labelledby="team-call-title"><span class:list={['status',{open:abierta}]}>{abierta?'Convocatoria abierta':'Convocatoria cerrada'}</span><h3 id="team-call-title">{abierta?convocatoria.titulo:'Cómo participar.'}</h3><p id="team-call-state">{abierta?(postulacion?'La postulación está disponible mediante el enlace oficial.':convocatoria.descripcion+' Consulta por WhatsApp para conocer el proceso de postulación.'):'La postulación se habilitará cuando se abra una convocatoria y esté disponible el enlace oficial.'}</p>{convocatoria?.inicio&&<p>Inicio: {convocatoria.inicio}</p>}{convocatoria?.fin&&<p>Cierre: {convocatoria.fin}</p>}<a class="text-link" href={enlaces.whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp<Icon name="external" size={16}/></a></aside>
   </div>
  </section>
- <section class="team-closing" aria-labelledby="team-closing-title"><div><p class="eyebrow">CONOCIMIENTO CON PROPÓSITO</p><h2 id="team-closing-title">Tu vocación puede dejar huella.</h2><p>Comparte tus conocimientos, desarrolla tus habilidades y forma parte de una comunidad comprometida con la inclusión.</p></div><div class="team-closing-action">{abierta?<a class="button gold" href={postulacion}>Quiero ser voluntario<Icon name="external" size={17}/></a>:<><button class="button gold" type="button" disabled aria-describedby="team-closing-state">Quiero ser voluntario</button><span id="team-closing-state">Convocatoria cerrada</span></>}</div></section>
+ <section class="team-closing" aria-labelledby="team-closing-title"><div><p class="eyebrow">CONOCIMIENTO CON PROPÓSITO</p><h2 id="team-closing-title">Tu vocación puede dejar huella.</h2><p>Comparte tus conocimientos, desarrolla tus habilidades y forma parte de una comunidad comprometida con la inclusión.</p></div><div class="team-closing-action">{abierta?<a class="button gold" href={postulacion||enlaces.whatsapp}>Consultar convocatoria<Icon name="external" size={17}/></a>:<><button class="button gold" type="button" disabled aria-describedby="team-closing-state">Quiero ser voluntario</button><span id="team-closing-state">Convocatoria cerrada</span></>}</div></section>
 </div>
